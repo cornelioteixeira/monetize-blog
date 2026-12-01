@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ProductCard from '../components/ProductCard.astro';
+import AdBanner from '../components/AdBanner.astro';
+import { getCollection } from 'astro:content';
+
+const products = await getCollection('products');
+const filters = ['Todos', 'E-books', 'Cursos', 'Templates', 'Ferramentas', 'Bundles'];
+---
+
+<BaseLayout title="Produtos" description="E-books, cursos, templates e ferramentas para monetizar seu blog.">
+  <Header />
+  <section class="page-hero">
+    <div class="container">
+      <span class="page-badge">Loja oficial</span>
+      <h1 class="page-title">Produtos digitais para<br />acelerar seus resultados</h1>
+      <p class="page-subtitle">E-books, cursos, templates e ferramentas testadas e aprovadas para você monetizar seu blog e vender mais.</p>
+    </div>
+  </section>
+  <div class="container">
+    <div class="filter-bar" data-product-filters>
+      <span class="filter-label"><i class="fas fa-filter" style="margin-right:6px;color:var(--accent)"></i> Filtrar:</span>
+      <div class="filter-chips">
+        {filters.map((filter, index) => (
+          <button class:list={['chip', index === 0 && 'active']} type="button" data-filter={filter}>{filter}</button>
+        ))}
+      </div>
+      <select class="sort-select" data-sort>
+        <option value="popular">Mais populares</option>
+        <option value="price-asc">Menor preço</option>
+        <option value="price-desc">Maior preço</option>
+        <option value="rating">Melhor avaliados</option>
+      </select>
+    </div>
+    <div class="products-grid" data-products>
+      {products.map((product) => <ProductCard product={product} />)}
+    </div>
+    <AdBanner
+      label="Oferta especial"
+      icon="fa-fire"
+      title="Kit completo com 40% de desconto"
+      text="Leve todos os produtos da loja em um único pacote."
+      cta="Ver oferta"
+    />
+  </div>
+  <Footer />
+</BaseLayout>
+
+<script>
+  const root = document.querySelector('[data-product-filters]');
+  const grid = document.querySelector('[data-products]');
+  if (root && grid) {
+    const chips = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const sort = root.querySelector<HTMLSelectElement>('[data-sort]');
+    const cards = () => [...grid.querySelectorAll<HTMLElement>('.product-card')];
+
+    const apply = () => {
+      const active = root.querySelector<HTMLButtonElement>('.chip.active')?.dataset.filter ?? 'Todos';
+      cards().forEach((card) => {
+        const match = active === 'Todos' || card.dataset.category === active;
+        card.classList.toggle('is-hidden', !match);
+      });
+
+      const visible = cards().filter((card) => !card.classList.contains('is-hidden'));
+      const mode = sort?.value ?? 'popular';
+      visible.sort((a, b) => {
+        const pa = Number(a.dataset.price);
+        const pb = Number(b.dataset.price);
+        const ra = Number(a.dataset.rating);
+        const rb = Number(b.dataset.rating);
+        if (mode === 'price-asc') return pa - pb;
+        if (mode === 'price-desc') return pb - pa;
+        if (mode === 'rating') return rb - ra;
+        return rb - ra;
+      }).forEach((card) => grid.appendChild(card));
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((item) => item.classList.remove('active'));
+        chip.classList.add('active');
+        apply();
+      });
+    });
+    sort?.addEventListener('change', apply);
+  }
+</script>

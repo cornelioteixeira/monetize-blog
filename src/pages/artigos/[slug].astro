@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import { getCollection, render } from 'astro:content';
+import { formatDate, site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles');
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content, headings } = await render(article);
+const related = (await getCollection('articles'))
+  .filter((item) => item.id !== article.id)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+---
+
+<BaseLayout title={article.data.title} description={article.data.excerpt}>
+  <Header />
+  <section class="article-hero" style={`background-image:url('${article.data.heroImage}')`}>
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="/">Home</a><span>/</span>
+        <a href="/artigos">Artigos</a><span>/</span>
+        <span>{article.data.category}</span>
+      </div>
+      <span class="article-badge">{article.data.category}</span>
+      <h1>{article.data.title}</h1>
+      <div class="article-hero-meta">
+        <span><i class="far fa-user"></i>{site.author.name}</span>
+        <span><i class="far fa-calendar-alt"></i>{formatDate(article.data.pubDate)}</span>
+        <span><i class="far fa-clock"></i>{article.data.readTime} min de leitura</span>
+        <span><i class="far fa-comment"></i>{article.data.comments} comentários</span>
+      </div>
+    </div>
+  </section>
+  <div class="container article-layout">
+    <article class="article-content">
+      <Content />
+      <div class="share-bar">
+        <span>Compartilhe:</span>
+        <button class="share-btn" type="button" data-toast="Link copiado para o Twitter!" aria-label="Twitter"><i class="fab fa-twitter"></i></button>
+        <button class="share-btn" type="button" data-toast="Link copiado para o Facebook!" aria-label="Facebook"><i class="fab fa-facebook-f"></i></button>
+        <button class="share-btn" type="button" data-toast="Link copiado para o LinkedIn!" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></button>
+        <button class="share-btn" type="button" data-toast="Link copiado para o WhatsApp!" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></button>
+        <button class="share-btn" type="button" data-toast="Link copiado para o Pinterest!" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></button>
+      </div>
+      <div class="author-card">
+        <div class="author-avatar"></div>
+        <div class="author-info">
+          <h4>{site.author.name}</h4>
+          <p>{site.author.bio}</p>
+        </div>
+      </div>
+    </article>
+    <aside class="sidebar">
+      {headings.length > 0 && (
+        <div class="sidebar-card">
+          <h3 class="sidebar-title">Neste artigo</h3>
+          <ul class="toc">
+            {headings.filter((heading) => heading.depth === 2).map((heading) => (
+              <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <NewsletterForm
+        title="Newsletter"
+        text="Receba conteúdos de monetização toda semana. Sem spam."
+        toast="Inscrição confirmada!"
+      />
+    </aside>
+  </div>
+  <section class="related-section">
+    <div class="container">
+      <h2 class="related-title">Continue lendo</h2>
+      <div class="related-grid">
+        {related.map((item) => (
+          <a class="related-card" href={`/artigos/${item.id}`}>
+            <div class="related-thumb" style={`background-image:url('${item.data.heroImage}')`}></div>
+            <div class="related-body">
+              <span class="related-cat">{item.data.category}</span>
+              <h4>{item.data.title}</h4>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Footer />
+</BaseLayout>

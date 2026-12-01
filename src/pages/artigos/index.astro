@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ArticlesSidebar from '../../components/ArticlesSidebar.astro';
+import { getCollection } from 'astro:content';
+import { formatShortDate } from '../../data/site';
+
+const articles = (await getCollection('articles')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const categories = ['Todos', ...new Set(articles.map((article) => article.data.category))];
+---
+
+<BaseLayout title="Artigos" description="Conteúdo prático sobre afiliados, anúncios, SEO e produtos digitais.">
+  <Header />
+  <section class="articles-hero">
+    <div class="container">
+      <span class="page-badge">Blog</span>
+      <h1 class="page-title">Artigos para monetizar</h1>
+      <p class="page-subtitle">Conteúdo prático sobre afiliados, anúncios, SEO, produtos digitais e renda extra com blogs.</p>
+      <form class="search-bar" data-article-search>
+        <input type="search" name="q" placeholder="Buscar artigo..." />
+        <button type="submit" aria-label="Buscar"><i class="fas fa-search"></i></button>
+      </form>
+    </div>
+  </section>
+  <div class="container">
+    <div class="cats-bar" data-article-filters>
+      {categories.map((category, index) => (
+        <button class:list={['chip', index === 0 && 'active']} type="button" data-filter={category}>{category}</button>
+      ))}
+    </div>
+    <div class="articles-layout">
+      <main>
+        <div class="articles-list" data-articles>
+          {articles.map((article) => (
+            <a class="article-card" href={`/artigos/${article.id}`} data-category={article.data.category} data-title={article.data.title.toLowerCase()}>
+              <div class="article-thumb" style={`background-image:url('${article.data.heroImage}')`}></div>
+              <div class="article-body">
+                <span class="article-cat">{article.data.category}</span>
+                <h2 class="article-title">{article.data.title}</h2>
+                <p class="article-excerpt">{article.data.excerpt}</p>
+                <div class="article-meta">
+                  <span><i class="far fa-calendar-alt"></i>{formatShortDate(article.data.pubDate)}</span>
+                  <span><i class="far fa-clock"></i>{article.data.readTime} min</span>
+                  <span><i class="far fa-comment"></i>{article.data.comments}</span>
+                </div>
+                <span class="article-link">Ler artigo <i class="fas fa-arrow-right"></i></span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </main>
+      <ArticlesSidebar />
+    </div>
+  </div>
+  <Footer />
+</BaseLayout>
+
+<script>
+  const list = document.querySelector('[data-articles]');
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-article-filters] [data-filter]');
+  const form = document.querySelector<HTMLFormElement>('[data-article-search]');
+  if (list) {
+    const cards = [...list.querySelectorAll<HTMLAnchorElement>('.article-card')];
+    let query = '';
+    let category = 'Todos';
+
+    const apply = () => {
+      cards.forEach((card) => {
+        const matchCat = category === 'Todos' || card.dataset.category === category;
+        const matchQuery = !query || (card.dataset.title ?? '').includes(query);
+        card.classList.toggle('is-hidden', !(matchCat && matchQuery));
+      });
+    };
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        chips.forEach((item) => item.classList.remove('active'));
+        chip.classList.add('active');
+        category = chip.dataset.filter ?? 'Todos';
+        apply();
+      });
+    });
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const input = form.querySelector('input');
+      query = input?.value.trim().toLowerCase() ?? '';
+      apply();
+    });
+  }
+</script>

@@ -1,0 +1,33 @@
+---
+interface Props {
+  label?: string;
+  title: string;
+  text: string;
+  cta: string;
+  icon?: string;
+  toast?: string;
+}
+
+const {
+  label = 'Publicidade',
+  title,
+  text,
+  cta,
+  icon = 'fa-bullhorn',
+  toast = 'Oferta aberta em nova aba!',
+} = Astro.props;
+---
+
+<div class="ad-banner">
+  <div class="ad-content">
+    <div class="ad-icon"><i class={`fas ${icon}`}></i></div>
+    <div class="ad-text">
+      <span class="ad-label">{label}</span>
+      <h4>{title}</h4>
+      <p>{text}</p>
+    </div>
+  </div>
+  <button class="ad-cta" type="button" data-toast={toast}>
+    {cta} <i class="fas fa-chevron-right" style="margin-left:6px;font-size:.7rem"></i>
+  </button>
+</div>

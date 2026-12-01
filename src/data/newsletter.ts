@@ -1,0 +1,2 @@
+export const BREVO_ACTION =
+  'https://c164d9d3.sibforms.com/serve/MUIFAGEMxqlPYNYoSKEDYdw-OOdVbh7Wtsdc-ZxO_P-aUmTnebMqTrBzNgb-JxKban1jgIG0w5QEWnVEKYPSQGH1v9hDax4VMiNZX8xG4BfDoJiMeo6Rsv2DPaDCbWtPiPZ1EE2Q3JEUzMPDuekRVgoECJlDQtoI5SoCAvTJQ5iLMXFqjD-8uIICBNLKbhZCMgRPhHL1s08qydUtcQ==';

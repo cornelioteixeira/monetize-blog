@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import NewsletterForm from './NewsletterForm.astro';
+
+const popular = (await getCollection('articles'))
+  .filter((article) => article.data.popular)
+  .sort((a, b) => (a.data.popular ?? 99) - (b.data.popular ?? 99));
+---
+
+<aside class="sidebar">
+  <div class="sidebar-card">
+    <h3 class="sidebar-title">Mais lidos</h3>
+    <div class="popular-list">
+      {popular.map((article) => (
+        <a class="popular-item" href={`/artigos/${article.id}`}>
+          <span class="popular-num">{String(article.data.popular).padStart(2, '0')}</span>
+          <div>
+            <h4>{article.data.title}</h4>
+            <span>{article.data.views ?? '—'} leituras</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+  <NewsletterForm
+    title="Newsletter"
+    text="Receba conteúdos de monetização toda semana. Sem spam."
+    toast="Inscrição confirmada!"
+  />
+</aside>

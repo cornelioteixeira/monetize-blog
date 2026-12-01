@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout title="Sobre" description="Conheça Cornélio Tixeira, programador, blogger e especialista em marketing de afiliados.">
+  <Header />
+  <section class="about-hero">
+    <div class="container">
+      <span class="page-badge">Nossa história</span>
+      <h1 class="page-title">Monetização com propósito<br />e transparência</h1>
+      <p class="page-subtitle">Ajudamos criadores de conteúdo a transformar blogs em negócios lucrativos — com estratégia, consistência e sem atalhos duvidosos.</p>
+    </div>
+  </section>
+  <div class="container">
+    <section class="author-section">
+      <div class="author-content">
+        <h2>Olá, eu sou o Cornélio</h2>
+        <p class="author-role">{site.author.role}</p>
+        <p>Sou <strong>programador</strong>, <strong>blogger</strong> e trabalho com <strong>marketing de afiliados</strong>. Criei o Monetize para compartilhar o que aprendo na prática sobre conteúdo, tecnologia e renda extra.</p>
+        <p>Aqui você encontra estratégias reais sobre afiliados, anúncios, produtos digitais e ferramentas — tudo testado por mim, sem promessas irreais.</p>
+        <p>Meu objetivo é mostrar que é possível monetizar com ética, consistência e transparência, usando a tecnologia a favor do conteúdo.</p>
+        <div class="author-socials">
+          <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://linkedin.com" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </section>
+    <section class="stats-row">
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-value">{site.stats.readers}</div><div class="stat-label">Leitores mensais</div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-newspaper"></i></div><div class="stat-value">{site.stats.articles}</div><div class="stat-label">Artigos publicados</div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-handshake"></i></div><div class="stat-value">{site.stats.partnerships}</div><div class="stat-label">Parcerias testadas</div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fas fa-graduation-cap"></i></div><div class="stat-value">{site.stats.students}</div><div class="stat-label">Alunos impactados</div></div>
+    </section>
+    <section class="mission-section">
+      <h2>Nossa missão</h2>
+      <p>Descomplicar a monetização de conteúdo para que mais criadores possam viver do que produzem — com liberdade e sem depender de um único canal.</p>
+      <div class="values-grid">
+        <div class="value-item"><div class="value-icon"><i class="fas fa-shield-alt"></i></div><h4>Transparência</h4><p>Só recomendamos ferramentas e programas que realmente usamos e aprovamos. Sem links aleatórios.</p></div>
+        <div class="value-item"><div class="value-icon"><i class="fas fa-chart-line"></i></div><h4>Dados reais</h4><p>Compartilhamos números concretos, erros e acertos. Nada de promessas de enriquecimento rápido.</p></div>
+        <div class="value-item"><div class="value-icon"><i class="fas fa-heart"></i></div><h4>Comunidade</h4><p>Acreditamos em construir junto. Nossos leitores são parte ativa das estratégias que testamos.</p></div>
+      </div>
+    </section>
+  </div>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const programs = (await getCollection('programs')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Afiliados" description="Curadoria dos melhores programas de afiliados para blogs.">
+  <Header />
+  <section class="afiliados-hero">
+    <div class="container">
+      <span class="page-badge">Programas recomendados</span>
+      <h1 class="page-title">Os melhores programas<br />de afiliados para blogs</h1>
+      <p class="page-subtitle">Uma curadoria dos programas que realmente pagam bem, têm boa reputação e são ideais para quem monetiza com conteúdo.</p>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num">+40</div><div class="stat-label">Programas testados</div></div>
+        <div class="stat-item"><div class="stat-num">{programs.length}</div><div class="stat-label">Recomendados</div></div>
+        <div class="stat-item"><div class="stat-num">R$8k</div><div class="stat-label">Renda média/mês</div></div>
+      </div>
+    </div>
+  </section>
+  <div class="container">
+    <div class="programs-grid">
+      {programs.map((program) => (
+        <div class="program-card">
+          {program.data.badge && <span class="featured-badge">{program.data.badge}</span>}
+          <div class="program-head">
+            <div class={`program-logo ${program.data.logo}`}>
+              <i class={`${program.data.logo === 'amazon' ? 'fab' : 'fas'} ${program.data.icon}`}></i>
+            </div>
+            <div class="program-info">
+              <div class="program-name">{program.data.name}</div>
+              <div class="program-cat">{program.data.category}</div>
+            </div>
+          </div>
+          <p class="program-desc">{program.data.description}</p>
+          <div class="program-stats">
+            <div class="program-stat">
+              <span class="program-stat-label">Comissão</span>
+              <span class="program-stat-value commission">{program.data.commission}</span>
+            </div>
+            <div class="program-stat">
+              <span class="program-stat-label">Pagamento</span>
+              <span class="program-stat-value">{program.data.payment}</span>
+            </div>
+          </div>
+          <div class="program-actions">
+            <a class="btn-primary" href={program.data.url} target="_blank" rel="noreferrer">
+              <i class="fas fa-link"></i> Afiliar-se
+            </a>
+            {program.data.articleSlug && (
+              <a class="icon-btn" href={`/artigos/${program.data.articleSlug}`} aria-label="Ler artigo">
+                <i class="fas fa-book-open"></i>
+              </a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+  <Footer />
+</BaseLayout>

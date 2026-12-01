@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import HomeSidebar from '../components/HomeSidebar.astro';
+import { getCollection } from 'astro:content';
+import { formatDate } from '../data/site';
+
+const articles = (await getCollection('articles')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const featured = articles.find((article) => article.data.featured) ?? articles[0];
+const latest = articles.filter((article) => article.id !== featured.id).slice(0, 4);
+---
+
+<BaseLayout title="Home" description="Blog sobre vendas, anúncios e afiliados para monetizar conteúdo.">
+  <Header />
+  <section>
+    <div class="container main-grid">
+      <main class="content-area">
+        <section class="hero-section">
+          <div class="hero-image" style={`background-image:linear-gradient(135deg,#2b2b3a,#4a3f3a),url('${featured.data.heroImage}')`}>
+            <span class="hero-badge">Destaque da semana</span>
+          </div>
+          <div class="hero-content">
+            <h1 class="hero-title">{featured.data.title}</h1>
+            <p class="hero-excerpt">{featured.data.excerpt}</p>
+            <div class="meta">
+              <span><i class="far fa-calendar-alt"></i> {formatDate(featured.data.pubDate)}</span>
+              <span><i class="far fa-clock"></i> {featured.data.readTime} min de leitura</span>
+              <span><i class="far fa-comment"></i> {featured.data.comments} comentários</span>
+            </div>
+            <a class="btn-primary" style="padding:12px 28px" href={`/artigos/${featured.id}`}>
+              Ler artigo completo <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-header">
+            <h2 class="section-title">Últimos artigos</h2>
+            <a class="section-link" href="/artigos">Ver todos <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="blog-grid">
+            {latest.map((article) => (
+              <a class="blog-card" href={`/artigos/${article.id}`}>
+                <div class="blog-thumb" style={`background-image:url('${article.data.heroImage}')`}></div>
+                <div class="blog-content">
+                  <span class="blog-category">{article.data.category}</span>
+                  <h3 class="blog-title">{article.data.title}</h3>
+                  <p class="blog-excerpt">{article.data.excerpt}</p>
+                  <span class="read-more">Ler mais <i class="fas fa-arrow-right"></i></span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      </main>
+      <HomeSidebar />
+    </div>
+  </section>
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import { BREVO_ACTION } from '../data/newsletter';
+
+interface Props {
+  buttonLabel?: string;
+  toast?: string;
+}
+
+const { buttonLabel = 'Quero receber', toast = 'Inscrição enviada! Verifique seu e-mail.' } = Astro.props;
+---
+
+<form
+  class="newsletter-form"
+  action={BREVO_ACTION}
+  method="POST"
+  target="brevo-newsletter-target"
+  accept-charset="UTF-8"
+  data-brevo-form
+  data-toast={toast}
+>
+  <input
+    type="email"
+    name="EMAIL"
+    placeholder="Seu melhor e-mail"
+    autocomplete="email"
+    aria-label="Seu melhor e-mail"
+    required
+  />
+  <input type="text" name="email_address_check" value="" hidden aria-hidden="true" tabindex="-1" />
+  <input type="hidden" name="locale" value="pt" />
+  <button type="submit">{buttonLabel}</button>
+</form>

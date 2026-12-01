@@ -1,0 +1,58 @@
+---
+import { formatPrice, starLabel } from '../data/site';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  product: CollectionEntry<'products'>;
+  compact?: boolean;
+}
+
+const { product, compact = false } = Astro.props;
+const { title, description, price, oldPrice, categoryLabel, image, tag, tagStyle, rating, reviews } = product.data;
+---
+
+<div class="product-card" data-category={product.data.category} data-price={price} data-rating={rating} data-date={product.id}>
+  <div class="product-img" style={`background-image:url('${image}')`}>
+    {tag && <span class:list={['product-tag', tagStyle !== 'default' && tagStyle]}>{tag}</span>}
+    {!compact && (
+      <button class="product-fav" type="button" aria-label="Favoritar">
+        <i class="far fa-heart"></i>
+      </button>
+    )}
+  </div>
+  <div class="product-info">
+    {!compact && <span class="product-cat">{categoryLabel}</span>}
+    <h3 class="product-title">{title}</h3>
+    {!compact && <p class="product-desc">{description}</p>}
+    {!compact && (
+      <div class="product-rating">
+        <span class="stars">{starLabel(rating)}</span> {rating.toFixed(1)} ({reviews})
+      </div>
+    )}
+    {compact ? (
+      <div class="product-price">
+        {formatPrice(price)}
+        {oldPrice && <small>{formatPrice(oldPrice)}</small>}
+      </div>
+    ) : (
+      <div class="product-price-row">
+        <span class="product-price">{formatPrice(price).replace(',00', '')}</span>
+        {oldPrice && <span class="product-old">{formatPrice(oldPrice).replace(',00', '')}</span>}
+      </div>
+    )}
+    {compact ? (
+      <button class="btn-outline" type="button" data-toast="Adicionado ao carrinho!">
+        <i class="fas fa-cart-plus"></i> Comprar
+      </button>
+    ) : (
+      <div class="product-actions">
+        <button class="btn-outline" type="button" data-toast="Adicionado ao carrinho!">
+          <i class="fas fa-cart-plus"></i> Comprar
+        </button>
+        <button class="icon-btn" type="button" data-toast="Detalhes em breve!" aria-label="Ver detalhes">
+          <i class="fas fa-eye"></i>
+        </button>
+      </div>
+    )}
+  </div>
+</div>

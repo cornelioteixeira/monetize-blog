@@ -1,0 +1,53 @@
+---
+import NewsletterFormCore from './NewsletterFormCore.astro';
+---
+
+<dialog id="newsletter-modal" class="newsletter-modal" aria-labelledby="newsletter-modal-title">
+  <button class="newsletter-modal-close" type="button" data-close-newsletter aria-label="Fechar">
+    <i class="fas fa-times"></i>
+  </button>
+  <span class="page-badge">Newsletter</span>
+  <h2 id="newsletter-modal-title">Receba conteúdos que geram tráfego</h2>
+  <p>Assine gratuitamente e receba todas as semanas estratégias de conteúdo, SEO e monetização — direto no seu e-mail.</p>
+  <NewsletterFormCore buttonLabel="Quero assinar" />
+  <p class="newsletter-modal-note"><i class="fas fa-lock"></i> Sem spam. Cancele quando quiser.</p>
+</dialog>
+
+<script>
+  const modal = document.getElementById('newsletter-modal') as HTMLDialogElement | null;
+
+  if (modal) {
+    const open = () => {
+      modal.showModal();
+      document.body.classList.add('modal-open');
+      modal.querySelector<HTMLInputElement>('input[type="email"]')?.focus();
+    };
+
+    const close = () => {
+      modal.close();
+      document.body.classList.remove('modal-open');
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target.closest('[data-open-newsletter]')) {
+        event.preventDefault();
+        open();
+        return;
+      }
+      if (target.closest('[data-close-newsletter]')) close();
+    });
+
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) close();
+    });
+
+    modal.addEventListener('close', () => {
+      document.body.classList.remove('modal-open');
+    });
+
+    modal.querySelector('form')?.addEventListener('submit', () => {
+      setTimeout(close, 600);
+    });
+  }
+</script>

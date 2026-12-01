@@ -1,0 +1,21 @@
+---
+import NewsletterFormCore from './NewsletterFormCore.astro';
+
+interface Props {
+  title?: string;
+  text?: string;
+  toast?: string;
+}
+
+const {
+  title = 'Receba novidades',
+  text = 'Assine a newsletter e ganhe um e-book gratuito sobre monetização.',
+  toast = 'Inscrição enviada! Verifique seu e-mail.',
+} = Astro.props;
+---
+
+<div class="sidebar-card">
+  <h3 class="sidebar-title">{title}</h3>
+  <p style="font-size:.85rem;color:var(--text-secondary);margin-bottom:16px">{text}</p>
+  <NewsletterFormCore toast={toast} />
+</div>
