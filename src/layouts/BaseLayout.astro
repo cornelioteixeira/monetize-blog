@@ -1,13 +1,19 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
 import NewsletterModal from '../components/NewsletterModal.astro';
 
 interface Props {
   title: string;
   description?: string;
+  image?: string;
+  type?: 'website' | 'article';
 }
 
-const { title, description = 'Vendas, anúncios e afiliados para monetizar seu blog.' } = Astro.props;
+const { title, description = 'Vendas, anúncios e afiliados para monetizar seu blog.', image, type = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = image ?? new URL('/logo.png', Astro.site).href;
 ---
 
 <!doctype html>
@@ -16,6 +22,18 @@ const { title, description = 'Vendas, anúncios e afiliados para monetizar seu b
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="Monetize" />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
@@ -28,6 +46,8 @@ const { title, description = 'Vendas, anúncios e afiliados para monetizar seu b
   </head>
   <body>
     <slot />
+    <Analytics />
+    <SpeedInsights />
     <NewsletterModal />
     <iframe name="brevo-newsletter-target" title="Envio da newsletter" hidden></iframe>
     <div id="toast" class="toast">

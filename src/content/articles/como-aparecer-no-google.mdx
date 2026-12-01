@@ -1,0 +1,165 @@
+---
+title: "Como Aparecer no Google: Guia para Sites Novos"
+excerpt: "Descubra como o Google descobre, indexa e ranqueia páginas e o que fazer para o seu site novo aparecer nas buscas em 2026."
+category: SEO
+pubDate: 2026-11-29
+readTime: 12
+comments: 25
+views: 22.6k
+heroImage: https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1600&h=700&fit=crop&auto=format&fm=webp&q=75
+tags: [SEO, Google, Indexação, Sites novos]
+---
+
+"Meu site existe, mas não aparece no Google." Essa é uma das queixas mais comuns de quem começa. Na maioria dos casos, o problema não é penalização: é que a página ainda não foi descoberta, indexada ou considerada relevante.
+
+Este guia explica **como aparecer no Google** em ordem lógica, do básico técnico ao conteúdo.
+
+## Entenda o caminho: rastreamento, indexação e ranking
+
+O Google funciona em três etapas:
+
+1. **Rastreamento (crawling):** robôs descobrem páginas por links e sitemaps.
+2. **Indexação:** o conteúdo é analisado e armazenado no índice.
+3. **Ranking:** para cada busca, o Google ordena as páginas indexadas por relevância e qualidade.
+
+Se o site não é rastreado, não é indexado. Se não é indexado, não ranqueia. A maioria dos problemas está nas duas primeiras etapas.
+
+## Passo 1 — Verifique se o site está indexado
+
+Pesquise no Google:
+
+`site:seudominio.com`
+
+- Se aparecerem páginas, o site está indexado.
+- Se não aparecer nada, há um bloqueio ou o site é muito novo.
+
+Outra forma: no Google Search Console, use a inspeção de URL para ver o status de indexação.
+
+## Passo 2 — Configure o Google Search Console
+
+O Search Console é gratuito e indispensável.
+
+1. Adicione a propriedade do domínio.
+2. Verifique a propriedade (DNS ou arquivo HTML).
+3. Envie o sitemap.
+4. Use "Inspeção de URL" para solicitar indexação das páginas principais.
+
+Acompanhe os relatórios de páginas indexadas, não indexadas e melhorias. Detalhes em [Google Search Console](/artigos/google-search-console).
+
+## Passo 3 — Crie e envie um sitemap
+
+O sitemap lista as URLs que você quer que o Google conheça.
+
+- Gere automaticamente (muitos frameworks e plugins fazem isso).
+- Inclua apenas páginas canônicas e indexáveis.
+- Atualize quando publicar conteúdo novo.
+- Envie no Search Console.
+
+No Astro, você pode gerar um sitemap com a integração oficial `@astrojs/sitemap`. O sitemap ajuda, mas não garante indexação.
+
+## Passo 4 — Garanta que o site seja rastreável
+
+Verifique:
+
+- `robots.txt` não está bloqueando o site inteiro.
+- Páginas importantes não têm `noindex`.
+- Não há `canonical` apontando para outra URL por engano.
+- O site responde com status 200.
+- Não há redirecionamentos em cadeia.
+- O conteúdo principal não depende exclusivamente de JavaScript para ser exibido.
+
+Um erro comum é bloquear o site em ambiente de teste e esquecer de liberar em produção.
+
+## Passo 5 — Publique conteúdo que mereça indexação
+
+O Google indexa páginas úteis. Páginas vazias, duplicadas ou sem valor podem ser ignoradas.
+
+- Escreva sobre temas com demanda real.
+- Responda à intenção de busca.
+- Inclua informação original: exemplos, análise, dados verificados.
+- Evite páginas de categoria vazias.
+- Não publique dezenas de textos rasos na esperança de "aquecer" o domínio.
+
+Qualidade supera quantidade, especialmente nos primeiros meses.
+
+## Passo 6 — Construa links internos e externos
+
+**Links internos** ajudam o rastreamento e distribuem autoridade. Crie uma estrutura lógica: home → categorias → artigos → artigos relacionados.
+
+**Links externos** (backlinks) continuam relevantes. Conseguir menções em sites do seu nicho, participar de comunidades e produzir conteúdo citável são formas legítimas de ganhar links.
+
+Evite comprar links em massa ou participar de esquemas de troca. Isso viola diretrizes e pode gerar penalização.
+
+## Passo 7 — Cuide da experiência
+
+Sinais de experiência influenciam o desempenho:
+
+- Velocidade de carregamento.
+- Estabilidade visual (sem saltos de layout).
+- Boa leitura no celular.
+- Ausência de pop-ups intrusivos.
+- Conteúdo legível e bem formatado.
+
+O Google usa Core Web Vitals como sinal. Não é o fator mais importante, mas afeta a experiência e o comportamento do usuário.
+
+## Quanto tempo leva para aparecer?
+
+Não há prazo garantido. Como referência qualitativa:
+
+- **Indexação:** dias a algumas semanas após o envio do sitemap.
+- **Primeiras impressões:** semanas a poucos meses.
+- **Posições relevantes:** meses, dependendo da concorrência.
+
+Sites novos passam por um período de avaliação. Publicar com consistência e ganhar menções ajuda a acelerar.
+
+<div class="callout">
+  <i class="fas fa-magnifying-glass"></i>
+  <p><strong>Teste rápido:</strong> pesquise o título exato do seu artigo entre aspas. Se ele não aparecer, provavelmente ainda não foi indexado. Verifique o Search Console antes de concluir que há penalização.</p>
+</div>
+
+## Erros que impedem o site de aparecer
+
+**Bloquear robôs por engano.** Confira o `robots.txt` e as meta tags.
+
+**Publicar sem links.** Páginas órfãs são difíceis de descobrir.
+
+**Duplicar conteúdo.** Várias URLs com o mesmo texto confundem a indexação.
+
+**Usar texto escondido.** Prática penalizável.
+
+**Ignorar o Search Console.** Você fica sem saber o que está acontecendo.
+
+**Trocar de domínio sem redirecionar.** Perde autoridade acumulada.
+
+**Desistir em 30 dias.** SEO é cumulativo.
+
+## Checklist de lançamento
+
+| Item | Verificado |
+| --- | --- |
+| Domínio próprio e HTTPS | Sim |
+| Search Console configurado | Sim |
+| Sitemap enviado | Sim |
+| robots.txt liberado | Sim |
+| Páginas institucionais publicadas | Sim |
+| Conteúdo inicial publicado | 10+ páginas |
+| Links internos entre artigos | Sim |
+| Velocidade e mobile testados | Sim |
+| Dados estruturados de artigo | Sim |
+
+## Conclusão
+
+Aparecer no Google é consequência de um site rastreável, indexável e útil. Não existe atalho que substitua conteúdo relevante e uma estrutura técnica correta.
+
+Configure o básico, publique com consistência, acompanhe o Search Console e ajuste com base em dados. Para aprofundar a otimização de cada página, veja o [checklist de SEO on-page](/artigos/seo-on-page).
+
+---
+
+*Nota editorial: o funcionamento da busca muda com frequência. Consulte a documentação oficial do Google Search Central.*
+
+**Referências**
+
+- [Google Search Central — Guia de SEO](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+- [Google Search Console](https://search.google.com/search-console/about)
+- [Google Search Central — Como a pesquisa funciona](https://developers.google.com/search/docs/fundamentals/how-search-works)
+- [Astro — Sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/)

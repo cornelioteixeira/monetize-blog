@@ -20,16 +20,61 @@ const related = (await getCollection('articles'))
   .filter((item) => item.id !== article.id)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
+
+const articleUrl = new URL(`/artigos/${article.id}/`, Astro.site).href;
+const published = article.data.pubDate.toISOString();
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.data.title,
+  description: article.data.excerpt,
+  image: [article.data.heroImage],
+  datePublished: published,
+  dateModified: published,
+  inLanguage: 'pt-BR',
+  articleSection: article.data.category,
+  keywords: article.data.tags?.join(', '),
+  author: {
+    '@type': 'Person',
+    name: site.author.name,
+    url: new URL('/sobre/', Astro.site).href,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Monetize',
+    logo: {
+      '@type': 'ImageObject',
+      url: new URL('/logo.png', Astro.site).href,
+    },
+  },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).href },
+    { '@type': 'ListItem', position: 2, name: 'Artigos', item: new URL('/artigos/', Astro.site).href },
+    { '@type': 'ListItem', position: 3, name: article.data.title, item: articleUrl },
+  ],
+};
 ---
 
-<BaseLayout title={article.data.title} description={article.data.excerpt}>
+<BaseLayout
+  title={article.data.title}
+  description={article.data.excerpt}
+  image={article.data.heroImage}
+  type="article"
+>
   <Header />
   <section class="article-hero" style={`background-image:url('${article.data.heroImage}')`}>
     <div class="container">
       <div class="breadcrumb">
         <a href="/">Home</a><span>/</span>
         <a href="/artigos">Artigos</a><span>/</span>
-        <span>{article.data.category}</span>
+        <span class="breadcrumb-current" aria-current="page">{article.data.title}</span>
       </div>
       <span class="article-badge">{article.data.category}</span>
       <h1>{article.data.title}</h1>
@@ -53,8 +98,8 @@ const related = (await getCollection('articles'))
         <button class="share-btn" type="button" data-toast="Link copiado para o Pinterest!" aria-label="Pinterest"><i class="fab fa-pinterest-p"></i></button>
       </div>
       <div class="author-card">
-        <div class="author-avatar"></div>
         <div class="author-info">
+          <span class="author-label">Sobre o autor</span>
           <h4>{site.author.name}</h4>
           <p>{site.author.bio}</p>
         </div>
@@ -95,4 +140,6 @@ const related = (await getCollection('articles'))
     </div>
   </section>
   <Footer />
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 </BaseLayout>
