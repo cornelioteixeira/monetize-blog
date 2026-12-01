@@ -83,7 +83,7 @@ const programs = [
       <div class="calc-card" data-comissoes-panel>
         <h2>Comparativo</h2>
         <p class="calc-note" data-comissoes-summary></p>
-        <table class="kw-table">
+        <table class="kw-table kw-table-compare">
           <thead>
             <tr>
               <th>Programa</th>
@@ -118,10 +118,7 @@ const programs = [
           quase ninguém compra.
         </p>
         <p>
-          O comparativo isola a variável financeira. Na prática, também é preciso considerar reputação da marca,
-          facilidade de aprovação, prazo de pagamento e suporte. A lista de
-          <a href="/artigos/melhores-plataformas-de-afiliados">melhores plataformas de afiliados</a> cobre esses
-          critérios.
+          O comparativo isola a variável financeira. Na prática, também é preciso considerar reputação da marca, facilidade de aprovação, prazo de pagamento e suporte. A lista de <a href="/artigos/melhores-plataformas-de-afiliados">melhores plataformas de afiliados</a> cobre esses critérios.
         </p>
 
         <h2>Quando vale trocar de programa</h2>
@@ -130,9 +127,7 @@ const programs = [
           o que converte melhor e paga em dia. Comissão alta que nunca é aprovada não é receita.
         </p>
         <p>
-          Para planejar a receita total do blog, use também a
-          <a href="/ferramentas/calculadora-afiliados">calculadora de ganhos de afiliados</a>. E se a dúvida for entre
-          anúncios e afiliados, veja <a href="/artigos/adsense-ou-afiliados">AdSense ou afiliados</a>.
+          Para planejar a receita total do blog, use também a <a href="/ferramentas/calculadora-afiliados">calculadora de ganhos de afiliados</a>. E se a dúvida for entre anúncios e afiliados, veja <a href="/artigos/adsense-ou-afiliados">AdSense ou afiliados</a>.
         </p>
 
         <h2>Perguntas frequentes</h2>
@@ -210,12 +205,16 @@ const programs = [
 
       const name = document.createElement('td');
       name.textContent = item.name;
+      name.dataset.label = 'Programa';
       const unit = document.createElement('td');
       unit.textContent = brl.format(item.unit);
+      unit.dataset.label = 'Comissão por venda';
       const monthly = document.createElement('td');
       monthly.textContent = brl.format(item.monthly);
+      monthly.dataset.label = 'Receita/mês';
       const yearly = document.createElement('td');
       yearly.textContent = brl.format(item.monthly * 12);
+      yearly.dataset.label = 'Receita/ano';
 
       tr.append(name, unit, monthly, yearly);
       rows.append(tr);
