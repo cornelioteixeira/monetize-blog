@@ -1,0 +1,184 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ToolsNav from '../../components/ToolsNav.astro';
+---
+
+<BaseLayout
+  title="Calculadora de Ganhos de Afiliados (Grátis)"
+  description="Estime a receita de marketing de afiliados a partir de visitas, taxa de cliques, conversão e comissão média. Gratuita e sem cadastro."
+>
+  <Header />
+  <section class="tools-hero">
+    <div class="container">
+      <span class="page-badge">Ferramenta gratuita</span>
+      <h1 class="page-title">Calculadora de ganhos de afiliados</h1>
+      <p class="page-subtitle">
+        Informe os números do seu projeto e veja quanto ele pode render por mês. O cálculo é imediato e acontece
+        inteiramente no seu navegador.
+      </p>
+    </div>
+  </section>
+
+  <div class="container tool-page">
+    <div class="tool-main">
+      <form class="calc-card" data-calc-afiliados>
+        <h2>Dados do seu projeto</h2>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="af-visitas">Visitas por mês</label>
+            <input id="af-visitas" name="visitas" type="number" min="0" step="100" value="10000" inputmode="numeric" />
+          </div>
+          <div class="calc-field">
+            <label for="af-ctr">Taxa de cliques nos links <span class="hint">%</span></label>
+            <input id="af-ctr" name="ctr" type="number" min="0" max="100" step="0.1" value="2" inputmode="decimal" />
+          </div>
+          <div class="calc-field">
+            <label for="af-conv">Taxa de conversão <span class="hint">% dos cliques que compram</span></label>
+            <input id="af-conv" name="conversao" type="number" min="0" max="100" step="0.1" value="2" inputmode="decimal" />
+          </div>
+          <div class="calc-field">
+            <label for="af-comissao">Comissão média por venda <span class="hint">R$</span></label>
+            <input id="af-comissao" name="comissao" type="number" min="0" step="1" value="50" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button class="btn-primary" type="submit"><i class="fas fa-calculator"></i> Calcular</button>
+          <span class="calc-note">Sem cadastro. Nada é enviado para servidores.</span>
+        </div>
+      </form>
+
+      <div class="calc-results" data-results-afiliados>
+        <div class="result-item">
+          <span class="result-label">Cliques nos links por mês</span>
+          <strong class="result-value" data-out="cliques">—</strong>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Vendas estimadas por mês</span>
+          <strong class="result-value" data-out="vendas">—</strong>
+        </div>
+        <div class="result-item is-highlight">
+          <span class="result-label">Receita estimada por mês</span>
+          <strong class="result-value" data-out="mensal">—</strong>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Receita estimada por ano</span>
+          <strong class="result-value" data-out="anual">—</strong>
+        </div>
+      </div>
+
+      <div class="article-content tool-prose">
+        <h2>Como a calculadora funciona</h2>
+        <p>
+          A conta segue o caminho normal de uma venda por afiliado:
+        </p>
+        <ol>
+          <li><strong>Cliques</strong> = visitas × taxa de cliques.</li>
+          <li><strong>Vendas</strong> = cliques × taxa de conversão.</li>
+          <li><strong>Receita</strong> = vendas × comissão média.</li>
+        </ol>
+        <p>
+          É uma multiplicação simples, mas obriga a separar três métricas que costumam ser confundidas. Melhorar a
+          conversão tem efeito multiplicador maior do que aumentar visitas, porque cada clique já custou esforço para
+          acontecer.
+        </p>
+
+        <h2>O que cada número significa</h2>
+        <h3>Taxa de cliques (CTR)</h3>
+        <p>
+          Percentual de visitantes que clicam em pelo menos um link de afiliado. Depende de posicionamento, contexto e
+          confiança no conteúdo. Links no meio do texto, acompanhados de justificativa, costumam performar melhor que
+          banners isolados.
+        </p>
+        <h3>Taxa de conversão</h3>
+        <p>
+          Percentual de cliques que geram compra. Varia muito por nicho, preço do produto e qualidade da página de
+          destino. Use como referência o dado real do seu painel de afiliado, não um número otimista.
+        </p>
+        <h3>Comissão média</h3>
+        <p>
+          Valor recebido por venda. Em programas percentuais, multiplique o preço do produto pelo percentual. Se você
+          vende produtos de preços diferentes, use uma média ponderada pelo volume de cada um.
+        </p>
+
+        <h2>Como usar o resultado</h2>
+        <p>
+          Trate o número como cenário, não como previsão. Rode três versões: pessimista, realista e otimista. A distância
+          entre elas mostra o quanto o projeto depende de uma única variável — normalmente a conversão.
+        </p>
+        <p>
+          Para comparar programas com modelos diferentes, use a
+          <a href="/ferramentas/calculadora-comissoes">calculadora de comissões</a>. Se ainda está escolhendo o que
+          divulgar, veja os <a href="/artigos/produtos-digitais-para-afiliados">produtos digitais para afiliados</a> e a
+          lista de <a href="/artigos/melhores-plataformas-de-afiliados">melhores plataformas</a>.
+        </p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Os valores são reais?</h3>
+        <p>Não. São projeções calculadas a partir dos números que você digita. Nenhuma média de mercado é aplicada.</p>
+        <h3>Preciso criar conta?</h3>
+        <p>Não. A ferramenta é gratuita e funciona sem login.</p>
+        <h3>Meus dados são enviados para algum lugar?</h3>
+        <p>Não. Todo o cálculo acontece no navegador, em JavaScript. Nada é transmitido nem armazenado.</p>
+        <h3>Por que minha receita real é diferente?</h3>
+        <p>
+          Devoluções, cookies expirados, janelas de atribuição, impostos e comissões variáveis não entram na conta. Use
+          os relatórios do programa de afiliados para o número final.
+        </p>
+      </div>
+    </div>
+
+    <ToolsNav current="calculadora-afiliados" />
+  </div>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-calc-afiliados]');
+  const results = document.querySelector<HTMLElement>('[data-results-afiliados]');
+
+  if (form && results) {
+    const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    const int = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+    const dec = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+
+    const read = (name: string) => {
+      const field = form.elements.namedItem(name) as HTMLInputElement | null;
+      const value = field ? parseFloat(field.value.replace(',', '.')) : 0;
+      return Number.isFinite(value) && value > 0 ? value : 0;
+    };
+
+    const setOutput = (key: string, value: string) => {
+      const el = results.querySelector<HTMLElement>(`[data-out="${key}"]`);
+      if (el) el.textContent = value;
+    };
+
+    const run = () => {
+      const visits = read('visitas');
+      const ctr = Math.min(read('ctr'), 100);
+      const conversion = Math.min(read('conversao'), 100);
+      const commission = read('comissao');
+
+      const clicks = visits * (ctr / 100);
+      const sales = clicks * (conversion / 100);
+      const monthly = sales * commission;
+      const yearly = monthly * 12;
+
+      setOutput('cliques', int.format(clicks));
+      setOutput('vendas', dec.format(sales));
+      setOutput('mensal', brl.format(monthly));
+      setOutput('anual', brl.format(yearly));
+      results.hidden = false;
+    };
+
+    form.addEventListener('input', run);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      run();
+    });
+
+    run();
+  }
+</script>

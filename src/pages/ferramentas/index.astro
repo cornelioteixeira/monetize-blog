@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const tools = [
+  {
+    slug: 'calculadora-afiliados',
+    title: 'Calculadora de ganhos de afiliados',
+    icon: 'fa-chart-line',
+    description: 'Informe visitas, cliques, conversão e comissão média para estimar a receita mensal e anual do seu blog.',
+  },
+  {
+    slug: 'calculadora-adsense',
+    title: 'Calculadora de AdSense',
+    icon: 'fa-rectangle-ad',
+    description: 'Converta sessões, páginas por sessão e RPM em uma estimativa de receita com anúncios.',
+  },
+  {
+    slug: 'gerador-palavras-chave',
+    title: 'Gerador de ideias de palavras-chave',
+    icon: 'fa-lightbulb',
+    description: 'Digite um tema e receba dezenas de variações organizadas por intenção de pesquisa.',
+  },
+  {
+    slug: 'calculadora-comissoes',
+    title: 'Calculadora de comissões',
+    icon: 'fa-scale-balanced',
+    description: 'Compare programas de afiliados com comissão percentual ou valor fixo lado a lado.',
+  },
+];
+---
+
+<BaseLayout
+  title="Ferramentas gratuitas para monetizar seu blog"
+  description="Calculadoras de afiliados, AdSense e comissões, além de um gerador de palavras-chave. Gratuitas, sem cadastro e com cálculo no navegador."
+>
+  <Header />
+  <section class="tools-hero">
+    <div class="container">
+      <span class="page-badge">Ferramentas</span>
+      <h1 class="page-title">Ferramentas gratuitas para monetizar</h1>
+      <p class="page-subtitle">
+        Calculadoras e utilitários para planejar a receita do seu blog com números reais. Tudo roda no seu navegador,
+        sem cadastro e sem enviar dados para nenhum servidor.
+      </p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="tools-grid">
+      {tools.map((tool) => (
+        <a class="tool-card" href={`/ferramentas/${tool.slug}`}>
+          <div class="tool-icon"><i class={`fas ${tool.icon}`}></i></div>
+          <h2>{tool.title}</h2>
+          <p>{tool.description}</p>
+          <span class="article-link">Abrir ferramenta <i class="fas fa-arrow-right"></i></span>
+        </a>
+      ))}
+    </div>
+
+    <div class="article-content tool-prose">
+      <h2>Por que oferecer ferramentas gratuitas</h2>
+      <p>
+        Ferramentas resolvem um problema específico em poucos segundos. Quem pesquisa "calculadora de AdSense" quer um
+        número, não um artigo de 2.000 palavras. Uma página que entrega isso rápido tem chance de conquistar posições
+        para buscas de alta intenção e de ser citada por outros sites — o que gera links e autoridade.
+      </p>
+      <p>
+        Para o blog, o ganho é indireto: mais visitas qualificadas, mais páginas para ranquear e um motivo concreto para
+        o leitor guardar o endereço nos favoritos. Os artigos continuam sendo o centro da estratégia; as ferramentas
+        funcionam como porta de entrada.
+      </p>
+
+      <h2>Como usamos os números</h2>
+      <p>
+        Todas as estimativas partem de premissas informadas por você. Não usamos médias de mercado escondidas nem
+        prometemos resultados: o resultado é apenas a projeção matemática dos valores digitados.
+      </p>
+      <p>
+        Os cálculos acontecem localmente no navegador. Nenhum dado é enviado, armazenado ou compartilhado, e não é
+        preciso criar conta.
+      </p>
+
+      <h2>Ferramentas que combinam com cada objetivo</h2>
+      <ul>
+        <li><strong>Quer estimar comissões?</strong> Use a calculadora de afiliados e depois compare programas na calculadora de comissões.</li>
+        <li><strong>Vive de anúncios?</strong> A calculadora de AdSense mostra quanto cada 1.000 visualizações representa.</li>
+        <li><strong>Está planejando conteúdo?</strong> O gerador de palavras-chave organiza temas por intenção antes da pesquisa de volume.</li>
+      </ul>
+      <p>
+        Para aprofundar, leia <a href="/artigos/marketing-de-afiliados-como-comecar">como começar no marketing de afiliados</a>,
+        o <a href="/artigos/google-adsense-guia">guia completo do AdSense</a> e a
+        <a href="/artigos/pesquisa-de-palavras-chave">pesquisa de palavras-chave</a>.
+      </p>
+    </div>
+  </div>
+
+  <Footer />
+</BaseLayout>

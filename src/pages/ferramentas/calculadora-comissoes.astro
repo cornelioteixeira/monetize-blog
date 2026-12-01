@@ -1,0 +1,243 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ToolsNav from '../../components/ToolsNav.astro';
+
+const programs = [
+  { id: 'a', name: 'Programa A', percent: 10, ticket: 200, fixed: 20 },
+  { id: 'b', name: 'Programa B', percent: 30, ticket: 100, fixed: 35 },
+  { id: 'c', name: 'Programa C', percent: 15, ticket: 150, fixed: 15 },
+];
+---
+
+<BaseLayout
+  title="Calculadora de Comissões de Afiliados"
+  description="Compare programas de afiliados com comissão percentual ou valor fixo e veja qual gera mais receita para o mesmo tráfego."
+>
+  <Header />
+  <section class="tools-hero">
+    <div class="container">
+      <span class="page-badge">Ferramenta gratuita</span>
+      <h1 class="page-title">Calculadora de comissões</h1>
+      <p class="page-subtitle">
+        Coloque diferentes programas lado a lado e descubra qual remunera melhor o mesmo volume de tráfego.
+      </p>
+    </div>
+  </section>
+
+  <div class="container tool-page">
+    <div class="tool-main">
+      <form class="calc-card" data-calc-comissoes>
+        <h2>Tráfego e conversão</h2>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="co-visitas">Visitas por mês</label>
+            <input id="co-visitas" name="visitas" type="number" min="0" step="100" value="10000" inputmode="numeric" />
+          </div>
+          <div class="calc-field">
+            <label for="co-conv">Taxa de conversão <span class="hint">% dos visitantes que compram</span></label>
+            <input id="co-conv" name="conversao" type="number" min="0" max="100" step="0.1" value="2" inputmode="decimal" />
+          </div>
+        </div>
+
+        <h2 style="margin-top:28px">Programas</h2>
+
+        {programs.map((program) => (
+          <div class="program-calc" data-program data-id={program.id}>
+            <h3>Programa {program.id.toUpperCase()}</h3>
+            <div class="calc-grid">
+              <div class="calc-field">
+                <label for={`co-nome-${program.id}`}>Nome</label>
+                <input id={`co-nome-${program.id}`} name={`nome-${program.id}`} type="text" value={program.name} />
+              </div>
+              <div class="calc-field">
+                <label for={`co-modelo-${program.id}`}>Modelo de remuneração</label>
+                <select id={`co-modelo-${program.id}`} name={`modelo-${program.id}`}>
+                  <option value="percent">Percentual do produto</option>
+                  <option value="fixed">Valor fixo por venda</option>
+                </select>
+              </div>
+              <div class="calc-field percent-only">
+                <label for={`co-pct-${program.id}`}>Comissão <span class="hint">%</span></label>
+                <input id={`co-pct-${program.id}`} name={`pct-${program.id}`} type="number" min="0" max="100" step="0.5" value={program.percent} inputmode="decimal" />
+              </div>
+              <div class="calc-field percent-only">
+                <label for={`co-ticket-${program.id}`}>Ticket médio <span class="hint">R$</span></label>
+                <input id={`co-ticket-${program.id}`} name={`ticket-${program.id}`} type="number" min="0" step="1" value={program.ticket} inputmode="decimal" />
+              </div>
+              <div class="calc-field fixed-only">
+                <label for={`co-fixo-${program.id}`}>Comissão fixa <span class="hint">R$ por venda</span></label>
+                <input id={`co-fixo-${program.id}`} name={`fixo-${program.id}`} type="number" min="0" step="1" value={program.fixed} inputmode="decimal" />
+              </div>
+            </div>
+          </div>
+        ))}
+
+        <div class="calc-actions">
+          <button class="btn-primary" type="submit"><i class="fas fa-scale-balanced"></i> Comparar</button>
+          <span class="calc-note">Sem cadastro. Nada é enviado para servidores.</span>
+        </div>
+      </form>
+
+      <div class="calc-card" data-comissoes-panel>
+        <h2>Comparativo</h2>
+        <p class="calc-note" data-comissoes-summary></p>
+        <table class="kw-table">
+          <thead>
+            <tr>
+              <th>Programa</th>
+              <th>Comissão por venda</th>
+              <th>Receita/mês</th>
+              <th>Receita/ano</th>
+            </tr>
+          </thead>
+          <tbody data-comissoes-rows></tbody>
+        </table>
+        <p class="calc-note">
+          A conta considera o mesmo tráfego e a mesma conversão para todos os programas. Diferenças de aprovação,
+          devolução e janela de atribuição não estão incluídas.
+        </p>
+      </div>
+
+      <div class="article-content tool-prose">
+        <h2>Percentual ou valor fixo: qual rende mais</h2>
+        <p>
+          Não existe modelo melhor em abstrato. Tudo depende do preço do produto e da taxa de conversão.
+        </p>
+        <ul>
+          <li><strong>Percentual</strong> cresce com o ticket. É vantajoso para produtos caros, como cursos e softwares.</li>
+          <li><strong>Valor fixo</strong> é previsível e costuma render mais em produtos baratos, onde 10% de R$ 30 não paga o esforço.</li>
+          <li><strong>Comissão recorrente</strong> (assinaturas) acumula mês a mês e pode superar qualquer pagamento único no longo prazo.</li>
+        </ul>
+
+        <h2>Como interpretar o comparativo</h2>
+        <p>
+          Repare que um programa com percentual menor pode ganhar de um com percentual alto se o ticket for maior. Da
+          mesma forma, uma comissão fixa alta em um produto de entrada pode ser mais lucrativa do que 30% de algo que
+          quase ninguém compra.
+        </p>
+        <p>
+          O comparativo isola a variável financeira. Na prática, também é preciso considerar reputação da marca,
+          facilidade de aprovação, prazo de pagamento e suporte. A lista de
+          <a href="/artigos/melhores-plataformas-de-afiliados">melhores plataformas de afiliados</a> cobre esses
+          critérios.
+        </p>
+
+        <h2>Quando vale trocar de programa</h2>
+        <p>
+          Faça a comparação com os seus números reais, não com os do exemplo. Se dois programas pagam parecido, prefira
+          o que converte melhor e paga em dia. Comissão alta que nunca é aprovada não é receita.
+        </p>
+        <p>
+          Para planejar a receita total do blog, use também a
+          <a href="/ferramentas/calculadora-afiliados">calculadora de ganhos de afiliados</a>. E se a dúvida for entre
+          anúncios e afiliados, veja <a href="/artigos/adsense-ou-afiliados">AdSense ou afiliados</a>.
+        </p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>Posso comparar mais de três programas?</h3>
+        <p>Sim. Rode a ferramenta mais de uma vez, trocando os programas, e compare os resultados.</p>
+        <h3>O cálculo inclui imposto?</h3>
+        <p>Não. O valor é bruto. Impostos e retenções variam por país e por programa.</p>
+        <h3>O que é ticket médio?</h3>
+        <p>É o valor médio das vendas. Se você vende produtos de preços diferentes, use uma média ponderada.</p>
+        <h3>A ferramenta guarda meus dados?</h3>
+        <p>Não. Tudo é calculado no navegador e nada é enviado a servidores.</p>
+      </div>
+    </div>
+
+    <ToolsNav current="calculadora-comissoes" />
+  </div>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-calc-comissoes]');
+  const rows = document.querySelector<HTMLElement>('[data-comissoes-rows]');
+  const summary = document.querySelector<HTMLElement>('[data-comissoes-summary]');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-program]')];
+
+  const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+
+  const readNumber = (name: string, fallback = 0) => {
+    if (!form) return fallback;
+    const field = form.elements.namedItem(name) as HTMLInputElement | null;
+    const value = field ? parseFloat(field.value.replace(',', '.')) : fallback;
+    return Number.isFinite(value) && value > 0 ? value : 0;
+  };
+
+  const syncModels = () => {
+    cards.forEach((card) => {
+      const select = card.querySelector<HTMLSelectElement>('select');
+      if (!select) return;
+      card.classList.toggle('is-fixed', select.value === 'fixed');
+    });
+  };
+
+  const run = () => {
+    if (!form || !rows) return;
+    syncModels();
+
+    const visits = readNumber('visitas');
+    const conversion = Math.min(readNumber('conversao'), 100);
+    const sales = visits * (conversion / 100);
+
+    const results = cards.map((card) => {
+      const id = card.dataset.id ?? '';
+      const select = card.querySelector<HTMLSelectElement>('select');
+      const nameField = form.elements.namedItem(`nome-${id}`) as HTMLInputElement | null;
+      const isFixed = select?.value === 'fixed';
+
+      const unit = isFixed
+        ? readNumber(`fixo-${id}`)
+        : readNumber(`ticket-${id}`) * (readNumber(`pct-${id}`) / 100);
+
+      return {
+        name: nameField?.value.trim() || `Programa ${id.toUpperCase()}`,
+        unit,
+        monthly: unit * sales,
+      };
+    });
+
+    const best = results.reduce((acc, item) => (item.monthly > acc.monthly ? item : acc), results[0]);
+
+    rows.replaceChildren();
+    results.forEach((item) => {
+      const tr = document.createElement('tr');
+      if (item === best && best.monthly > 0) tr.classList.add('is-best');
+
+      const name = document.createElement('td');
+      name.textContent = item.name;
+      const unit = document.createElement('td');
+      unit.textContent = brl.format(item.unit);
+      const monthly = document.createElement('td');
+      monthly.textContent = brl.format(item.monthly);
+      const yearly = document.createElement('td');
+      yearly.textContent = brl.format(item.monthly * 12);
+
+      tr.append(name, unit, monthly, yearly);
+      rows.append(tr);
+    });
+
+    if (summary) {
+      summary.textContent =
+        best && best.monthly > 0
+          ? `Melhor cenário: ${best.name}, com ${brl.format(best.monthly)} por mês.`
+          : 'Preencha os valores para comparar.';
+    }
+  };
+
+  if (form) {
+    cards.forEach((card) => {
+      card.querySelector('select')?.addEventListener('change', run);
+    });
+    form.addEventListener('input', run);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      run();
+    });
+    run();
+  }
+</script>

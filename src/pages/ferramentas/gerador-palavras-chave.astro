@@ -1,0 +1,225 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ToolsNav from '../../components/ToolsNav.astro';
+---
+
+<BaseLayout
+  title="Gerador de Ideias de Palavras-Chave (Grátis)"
+  description="Gere dezenas de variações de palavras-chave a partir de um tema, organizadas por intenção de pesquisa. Gratuito e sem cadastro."
+>
+  <Header />
+  <section class="tools-hero">
+    <div class="container">
+      <span class="page-badge">Ferramenta gratuita</span>
+      <h1 class="page-title">Gerador de ideias de palavras-chave</h1>
+      <p class="page-subtitle">
+        Digite o tema do seu blog e receba variações organizadas por intenção de pesquisa — para planejar artigos sem
+        repetir a mesma busca.
+      </p>
+    </div>
+  </section>
+
+  <div class="container tool-page">
+    <div class="tool-main">
+      <form class="calc-card" data-kw-form>
+        <h2>Seu tema</h2>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="kw-seed">Tema principal</label>
+            <input id="kw-seed" name="seed" type="text" placeholder="Ex.: marketing de afiliados" required />
+            <span class="hint">Use um termo curto, como as pessoas pesquisariam</span>
+          </div>
+          <div class="calc-field">
+            <label for="kw-related">Termo para comparar <span class="hint">opcional</span></label>
+            <input id="kw-related" name="related" type="text" placeholder="Ex.: AdSense" />
+            <span class="hint">Gera ideias de comparação, como "X ou Y"</span>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button class="btn-primary" type="submit"><i class="fas fa-wand-magic-sparkles"></i> Gerar ideias</button>
+          <button class="icon-btn" type="button" data-kw-copy aria-label="Copiar lista" title="Copiar lista">
+            <i class="fas fa-copy"></i>
+          </button>
+          <span class="calc-note">Sem cadastro. Nada é enviado para servidores.</span>
+        </div>
+      </form>
+
+      <p class="calc-note" data-kw-empty>Preencha o tema e clique em gerar para ver as sugestões.</p>
+      <div class="calc-card" data-kw-panel hidden>
+        <h2><span data-kw-count>0</span> ideias para <em data-kw-label></em></h2>
+        <table class="kw-table">
+          <thead>
+            <tr>
+              <th>Palavra-chave</th>
+              <th>Intenção</th>
+            </tr>
+          </thead>
+          <tbody data-kw-rows></tbody>
+        </table>
+      </div>
+
+      <div class="article-content tool-prose">
+        <h2>Por que separar por intenção</h2>
+        <p>
+          Duas buscas parecidas podem exigir artigos completamente diferentes. Quem pesquisa "o que é marketing de
+          afiliados" quer entender o conceito; quem pesquisa "melhor plataforma de afiliados" quer comparar opções e
+          tomar uma decisão. Se você escrever um único texto para as duas, provavelmente não atende bem nenhuma.
+        </p>
+        <p>
+          Agrupar as ideias por intenção ajuda a montar um calendário editorial sem canibalização: cada artigo tem um
+          objetivo claro e um formato adequado.
+        </p>
+
+        <h2>As quatro intenções usadas aqui</h2>
+        <ul>
+          <li><strong>Informacional:</strong> o leitor quer aprender. Artigos explicativos, guias e tutoriais.</li>
+          <li><strong>Comercial:</strong> o leitor está avaliando opções. Comparativos, listas e análises.</li>
+          <li><strong>Transacional:</strong> o leitor quer comprar ou contratar. Páginas com oferta e chamada para ação.</li>
+          <li><strong>Comparação:</strong> o leitor já conhece duas alternativas e quer escolher. Textos "X ou Y" e "X vs Y".</li>
+        </ul>
+
+        <h2>O que esta ferramenta não faz</h2>
+        <p>
+          Ela não mostra volume de busca, dificuldade ou dados do Google. As sugestões são combinações de modificadores
+          comuns, úteis como ponto de partida. Antes de escrever, valide a demanda no
+          <a href="/artigos/google-search-console">Google Search Console</a>, no Planejador de Palavras-Chave ou em
+          ferramentas de SEO.
+        </p>
+        <p>
+          O passo seguinte está detalhado na
+          <a href="/artigos/pesquisa-de-palavras-chave">pesquisa de palavras-chave</a> e no
+          <a href="/artigos/seo-on-page">checklist de SEO on-page</a>.
+        </p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>As palavras-chave são boas?</h3>
+        <p>São ideias plausíveis, não recomendações validadas. A qualidade depende do seu nicho e da demanda real.</p>
+        <h3>Posso usar comercialmente?</h3>
+        <p>Sim. As combinações são geradas localmente e você pode usá-las no seu planejamento.</p>
+        <h3>Funciona para qualquer idioma?</h3>
+        <p>Os modificadores estão em português. Para outros idiomas, adapte manualmente os termos.</p>
+        <h3>Preciso criar conta?</h3>
+        <p>Não. A ferramenta é gratuita e não envia os termos digitados para nenhum servidor.</p>
+      </div>
+    </div>
+
+    <ToolsNav current="gerador-palavras-chave" />
+  </div>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-kw-form]');
+  const panel = document.querySelector<HTMLElement>('[data-kw-panel]');
+  const rows = document.querySelector<HTMLElement>('[data-kw-rows]');
+  const empty = document.querySelector<HTMLElement>('[data-kw-empty]');
+  const count = document.querySelector<HTMLElement>('[data-kw-count]');
+  const label = document.querySelector<HTMLElement>('[data-kw-label]');
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-kw-copy]');
+
+  let current: { keyword: string; intent: string }[] = [];
+
+  const build = (seed: string, related: string) => {
+    const s = seed.trim().replace(/\s+/g, ' ');
+    const r = related.trim().replace(/\s+/g, ' ');
+    const list: { keyword: string; intent: string }[] = [];
+
+    const informational = [
+      `o que é ${s}`,
+      `como funciona ${s}`,
+      `como começar com ${s}`,
+      `${s} para iniciantes`,
+      `${s} passo a passo`,
+      `guia de ${s}`,
+      `${s} vale a pena`,
+      `erros comuns em ${s}`,
+    ];
+
+    const commercial = [
+      `melhor ${s}`,
+      `${s} grátis`,
+      `ferramentas de ${s}`,
+      `alternativas a ${s}`,
+      `${s} recomendado`,
+      `top ${s} 2026`,
+    ];
+
+    const transactional = [
+      `${s} preço`,
+      `contratar ${s}`,
+      `curso de ${s}`,
+      `${s} para empresas`,
+      `${s} quanto custa`,
+    ];
+
+    informational.forEach((keyword) => list.push({ keyword, intent: 'Informacional' }));
+    commercial.forEach((keyword) => list.push({ keyword, intent: 'Comercial' }));
+    transactional.forEach((keyword) => list.push({ keyword, intent: 'Transacional' }));
+
+    if (r) {
+      [
+        `${s} ou ${r}`,
+        `${s} vs ${r}`,
+        `${s} comparado a ${r}`,
+      ].forEach((keyword) => list.push({ keyword, intent: 'Comparação' }));
+    }
+
+    [
+      `como escolher ${s}`,
+      `${s} funciona mesmo`,
+      `${s} para blog`,
+      `${s} em 2026`,
+    ].forEach((keyword) => list.push({ keyword, intent: 'Informacional' }));
+
+    return list;
+  };
+
+  const render = (items: { keyword: string; intent: string }[]) => {
+    if (!rows || !panel || !count || !label || !empty || !form) return;
+
+    rows.replaceChildren();
+    items.forEach((item) => {
+      const tr = document.createElement('tr');
+      const kw = document.createElement('td');
+      const intent = document.createElement('td');
+      kw.textContent = item.keyword;
+      intent.textContent = item.intent;
+      tr.append(kw, intent);
+      rows.append(tr);
+    });
+
+    const seedField = form.elements.namedItem('seed') as HTMLInputElement;
+    label.textContent = seedField.value.trim();
+    count.textContent = String(items.length);
+    panel.hidden = items.length === 0;
+    empty.hidden = items.length > 0;
+  };
+
+  if (form) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const seed = (form.elements.namedItem('seed') as HTMLInputElement).value;
+      const related = (form.elements.namedItem('related') as HTMLInputElement).value;
+      if (!seed.trim()) return;
+      current = build(seed, related);
+      render(current);
+    });
+  }
+
+  copyBtn?.addEventListener('click', async () => {
+    if (!current.length) {
+      (window as Window & { toast?: (msg: string) => void }).toast?.('Gere as ideias primeiro');
+      return;
+    }
+    const text = current.map((item) => `${item.keyword}\t${item.intent}`).join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      (window as Window & { toast?: (msg: string) => void }).toast?.('Lista copiada!');
+    } catch {
+      (window as Window & { toast?: (msg: string) => void }).toast?.('Não foi possível copiar');
+    }
+  });
+</script>

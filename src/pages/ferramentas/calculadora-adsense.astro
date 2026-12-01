@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import ToolsNav from '../../components/ToolsNav.astro';
+---
+
+<BaseLayout
+  title="Calculadora de AdSense: Estime seus Ganhos"
+  description="Calcule a receita estimada do AdSense com sessões, páginas por sessão e RPM. Ferramenta gratuita, sem cadastro e com cálculo local."
+>
+  <Header />
+  <section class="tools-hero">
+    <div class="container">
+      <span class="page-badge">Ferramenta gratuita</span>
+      <h1 class="page-title">Calculadora de AdSense</h1>
+      <p class="page-subtitle">
+        Descubra quanto o seu tráfego pode representar em receita de anúncios com base em sessões, visualizações e RPM.
+      </p>
+    </div>
+  </section>
+
+  <div class="container tool-page">
+    <div class="tool-main">
+      <form class="calc-card" data-calc-adsense>
+        <h2>Dados do seu site</h2>
+        <div class="calc-grid">
+          <div class="calc-field">
+            <label for="ads-sessoes">Sessões por mês</label>
+            <input id="ads-sessoes" name="sessoes" type="number" min="0" step="100" value="30000" inputmode="numeric" />
+          </div>
+          <div class="calc-field">
+            <label for="ads-paginas">Páginas por sessão</label>
+            <input id="ads-paginas" name="paginas" type="number" min="0" step="0.1" value="1.6" inputmode="decimal" />
+            <span class="hint">Visualizações divididas pelo número de sessões</span>
+          </div>
+          <div class="calc-field">
+            <label for="ads-rpm">RPM <span class="hint">R$ por 1.000 visualizações</span></label>
+            <input id="ads-rpm" name="rpm" type="number" min="0" step="0.1" value="15" inputmode="decimal" />
+          </div>
+          <div class="calc-field">
+            <label for="ads-impostos">Impostos e retenções <span class="hint">% opcional</span></label>
+            <input id="ads-impostos" name="impostos" type="number" min="0" max="100" step="0.5" value="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button class="btn-primary" type="submit"><i class="fas fa-calculator"></i> Calcular</button>
+          <span class="calc-note">Sem cadastro. Nada é enviado para servidores.</span>
+        </div>
+      </form>
+
+      <div class="calc-results" data-results-adsense>
+        <div class="result-item">
+          <span class="result-label">Visualizações de página por mês</span>
+          <strong class="result-value" data-out="pageviews">—</strong>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Receita média por dia</span>
+          <strong class="result-value" data-out="diaria">—</strong>
+        </div>
+        <div class="result-item is-highlight">
+          <span class="result-label">Receita estimada por mês</span>
+          <strong class="result-value" data-out="mensal">—</strong>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Receita estimada por ano</span>
+          <strong class="result-value" data-out="anual">—</strong>
+        </div>
+      </div>
+
+      <div class="article-content tool-prose">
+        <h2>Como o cálculo é feito</h2>
+        <p>
+          O RPM indica quanto o site recebe por mil visualizações de página. A conta é:
+        </p>
+        <ol>
+          <li><strong>Visualizações</strong> = sessões × páginas por sessão.</li>
+          <li><strong>Receita</strong> = visualizações ÷ 1.000 × RPM.</li>
+          <li><strong>Líquido</strong> = receita − percentual de impostos e retenções.</li>
+        </ol>
+        <p>
+          Se você já tem o RPM real no painel do AdSense, use esse número. Se está projetando um site novo, use uma
+          faixa conservadora e teste cenários.
+        </p>
+
+        <h2>RPM, CPM e CPC: não confunda</h2>
+        <p>
+          O <strong>RPM</strong> é a receita por mil visualizações de página — a métrica mais útil para prever ganhos.
+          O <strong>CPM</strong> é quanto o anunciante paga por mil impressões de anúncio, e o
+          <strong>CPC</strong> é o valor pago por clique. Um site pode ter CPC alto e RPM baixo se exibir poucos
+          anúncios ou se muitos visitantes usarem bloqueadores.
+        </p>
+        <p>
+          Explicamos as diferenças em detalhe no artigo
+          <a href="/artigos/cpc-cpm-rpm">CPC, CPM e RPM</a>.
+        </p>
+
+        <h2>Por que o RPM varia tanto</h2>
+        <ul>
+          <li><strong>Nicho:</strong> finanças e seguros pagam mais que entretenimento.</li>
+          <li><strong>País do visitante:</strong> tráfego de países com maior poder de compra costuma render mais.</li>
+          <li><strong>Dispositivo:</strong> mobile e desktop têm comportamentos e taxas diferentes.</li>
+          <li><strong>Formato e posição:</strong> anúncios bem posicionados, sem prejudicar a leitura, rendem mais.</li>
+          <li><strong>Sazonalidade:</strong> últimos meses do ano costumam ter mais investimento publicitário.</li>
+          <li><strong>Qualidade do conteúdo:</strong> páginas com intenção comercial atraem anúncios mais caros.</li>
+        </ul>
+
+        <h2>Como aumentar a receita sem prejudicar o leitor</h2>
+        <p>
+          Priorize conteúdo com intenção comercial, melhore a velocidade do site e teste posições de anúncio com
+          moderação. Encher a página de blocos aumenta impressões, mas derruba experiência e pode reduzir o RPM.
+        </p>
+        <p>
+          Veja o <a href="/artigos/aumentar-ganhos-adsense">guia para aumentar os ganhos no AdSense</a> e compare modelos
+          em <a href="/artigos/adsense-ou-afiliados">AdSense ou afiliados</a>.
+        </p>
+
+        <h2>Perguntas frequentes</h2>
+        <h3>O resultado é garantido?</h3>
+        <p>Não. É uma projeção matemática com base nos valores que você informa. A receita real depende de leilão, sazonalidade e qualidade do tráfego.</p>
+        <h3>Preciso de conta no AdSense para usar?</h3>
+        <p>Não. A calculadora é independente e funciona sem login.</p>
+        <h3>Devo usar visualizações ou sessões?</h3>
+        <p>O RPM do AdSense é por visualização de página. Por isso a calculadora converte sessões em visualizações usando as páginas por sessão.</p>
+        <h3>O que entra em "impostos e retenções"?</h3>
+        <p>Percentual que você perde antes de receber, como retenções fiscais. Se não souber, deixe zero e veja o valor bruto.</p>
+      </div>
+    </div>
+
+    <ToolsNav current="calculadora-adsense" />
+  </div>
+
+  <Footer />
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-calc-adsense]');
+  const results = document.querySelector<HTMLElement>('[data-results-adsense]');
+
+  if (form && results) {
+    const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+    const int = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+
+    const read = (name: string) => {
+      const field = form.elements.namedItem(name) as HTMLInputElement | null;
+      const value = field ? parseFloat(field.value.replace(',', '.')) : 0;
+      return Number.isFinite(value) && value > 0 ? value : 0;
+    };
+
+    const setOutput = (key: string, value: string) => {
+      const el = results.querySelector<HTMLElement>(`[data-out="${key}"]`);
+      if (el) el.textContent = value;
+    };
+
+    const run = () => {
+      const sessions = read('sessoes');
+      const perSession = read('paginas');
+      const rpm = read('rpm');
+      const taxes = Math.min(read('impostos'), 100);
+
+      const pageviews = sessions * perSession;
+      const gross = (pageviews / 1000) * rpm;
+      const monthly = gross * (1 - taxes / 100);
+
+      setOutput('pageviews', int.format(pageviews));
+      setOutput('diaria', brl.format(monthly / 30));
+      setOutput('mensal', brl.format(monthly));
+      setOutput('anual', brl.format(monthly * 12));
+      results.hidden = false;
+    };
+
+    form.addEventListener('input', run);
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      run();
+    });
+
+    run();
+  }
+</script>

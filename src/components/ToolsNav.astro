@@ -1,0 +1,45 @@
+---
+interface Props {
+  current: string;
+}
+
+const tools = [
+  {
+    slug: 'calculadora-afiliados',
+    title: 'Calculadora de afiliados',
+    icon: 'fa-chart-line',
+  },
+  {
+    slug: 'calculadora-adsense',
+    title: 'Calculadora de AdSense',
+    icon: 'fa-rectangle-ad',
+  },
+  {
+    slug: 'gerador-palavras-chave',
+    title: 'Gerador de palavras-chave',
+    icon: 'fa-lightbulb',
+  },
+  {
+    slug: 'calculadora-comissoes',
+    title: 'Calculadora de comissões',
+    icon: 'fa-scale-balanced',
+  },
+];
+
+const { current } = Astro.props;
+const others = tools.filter((tool) => tool.slug !== current);
+---
+
+<aside class="tool-aside">
+  <h2>Outras ferramentas gratuitas</h2>
+  <ul>
+    {others.map((tool) => (
+      <li>
+        <a href={`/ferramentas/${tool.slug}`}>
+          <i class={`fas ${tool.icon}`}></i> {tool.title}
+        </a>
+      </li>
+    ))}
+    <li><a href="/ferramentas"><i class="fas fa-table-cells-large"></i> Ver todas</a></li>
+  </ul>
+</aside>
